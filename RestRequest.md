@@ -18,11 +18,4 @@ Request.Resource = "resource/url"
 ' Requested resource: https://api.example.com/resource/url
 ```
 
-More detail will be coming later, in the meantime, here is an example using all of the RestRequest methods / properties
-
-```VB
-Dim Request As New RestRequest
-Request.Resource = "resource/{keyword}/{format}"
-
-Request.
-```
+More detail will be coming later, in the meantime, check out the example on the project home page.
