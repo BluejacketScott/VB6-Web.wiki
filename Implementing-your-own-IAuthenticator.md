@@ -80,15 +80,20 @@ Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
     ' Create new client and request to retrieve bearer token
     ' TODO: Cache bearer token between requests
     Dim Client As New RestClient
-    Client.BaseUrl = "https://api.twitter.com/1.1/"
+    Client.BaseUrl = "https://api.twitter.com/"
     
     Dim TokenRequest As New RestRequest
     TokenRequest.Resource = "oauth2/token"
     TokenRequest.Method = httpPOST
     
-    ' Based on documentation, pass in Base64 encoded ConsumerKey and ConsumerSecret and include grant_type in body
-    TokenRequest.AddHeader "Authorization", "Basic " & RestHelpers.EncodeStringToBase64(Me.ConsumerKey & ":" & Me.ConsumerSecret)
-    TokenRequest.AddParameter "grant_type", "client_credentials"
+    ' Based on documentation:
+    ' 1. Pass in Base64 encoded ConsumerKey and ConsumerSecret
+    ' 2. include grant_type in body
+    ' 3. Set content-type as form-urlencoded
+    TokenRequest.AddHeader "Authorization", _
+        "Basic " & RestHelpers.EncodeStringToBase64(Me.ConsumerKey & ":" & Me.ConsumerSecret)
+    TokenRequest.AddBodyString "grant_type=client_credentials"
+    TokenRequest.ContentType = "application/x-www-form-urlencoded;charset=UTF-8"
     
     Dim Response As RestResponse
     Set Response = Client.Execute(TokenRequest)
@@ -105,12 +110,25 @@ ErrorHandling:
     
     ' Clean up
     If Not Client Is Nothing Then Set Client = Nothing
-    If Not TokenRequest Is Nothing Then Set Request = Nothing
+    If Not TokenRequest Is Nothing Then Set TokenRequest = Nothing
     If Not Response Is Nothing Then Set Response = Nothing
     
-    If Err.Number > 0 Then
+    If Err.Number <> 0 Then
         ' Rethrow error
         Err.Raise Err.Number, Description:=Err.Description
     End If
 End Sub
+```
+
+That's it! (Yes, it is a lot, but now you can use whatever authentication scheme you please)
+
+### Use the new authenticator
+
+```VB
+Dim Twitter As New RestClient
+Dim Auth As New TwitterAuthenticator
+Auth.Setup _
+    ConsumerKey:="Your consumer key", _
+    ConsumerSecret:="Your consumer secret"
+Set Twitter.Authenticator = Auth
 ```
