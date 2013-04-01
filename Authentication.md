@@ -1,4 +1,4 @@
-Excel-REST comes with 3 authenticators out-of-the-box: HTTP Basic, OAuth1, and OAuth2 Client-Credentials flow.
+Excel-REST comes with 3 authenticators out-of-the-box: HTTP Basic, OAuth1, and OAuth2 Client-Credentials flow and you can [create your own](https://github.com/timhall/Excel-REST/wiki/Implementing-your-own-IAuthenticator)
 
 ## Set up an existing authenticator
 (Make sure the desired authenticator class is included in the project)
@@ -54,4 +54,4 @@ Auth.Setup _
     Password:="Your password"
 ```
 
-Can't find an authenticator that meets your needs? Create your own! Check out the [Implementing your own IAuthenticator]() example for details.
+Can't find an authenticator that meets your needs? Create your own! Check out the [Implementing your own IAuthenticator](https://github.com/timhall/Excel-REST/wiki/Implementing-your-own-IAuthenticator) example for details.
