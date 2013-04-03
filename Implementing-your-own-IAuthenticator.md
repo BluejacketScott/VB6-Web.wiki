@@ -94,6 +94,7 @@ End Function
 ```
 
 #### Get a Token
+```VB
 Public Property Get Token() As String
     On Error GoTo CleanUp
 
@@ -121,6 +122,7 @@ CleanUp:
     ' Rethrow error
     If Err.Number <> 0 Then Err.Raise Err.Number, Description:=Err.Description
 End Property
+```
 
 #### Add Token to Header
 ```VB
