@@ -10,7 +10,7 @@ If the built-in authenticators don't meet your needs, you can create your own. H
 6. Implement HttpOpen (see below)
 7. Implement BeforeExecute (see below)
 
-At this point, code should look like this:
+Alternatively, you can import the `EmptyAuthenticator` class and rename it to your desired class name to skip these initial steps. At this point, code should look like this:
 ```VB
 Implements IAuthenticator
 
