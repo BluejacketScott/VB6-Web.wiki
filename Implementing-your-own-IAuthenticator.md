@@ -99,9 +99,9 @@ Public Property Get Token() As String
     On Error GoTo CleanUp
 
     Dim Client As New RestClient
-    Client.BaseUrl = "https://api.twitter.com/"
-        
     Dim Response As RestResponse
+
+    Client.BaseUrl = "https://api.twitter.com/"    
     Set Response = Client.Execute(TokenRequest)
         
     ' Return token if successful, otherwise throw error
@@ -131,7 +131,7 @@ Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
 End Sub
 ```
 
-That's it! Now you can use whatever authentication scheme you please, although the main ones (Basic and OAuth 1) have already been created and can be found in the authenticators/ directory. The TwitterAuthenticator created here is located there and includes small changes to cache the token between requests.
+That's it! Now you can use whatever authentication scheme you please, although the main ones (Basic and OAuth 1) have already been created and can be found in the authenticators/ directory. The `TwitterAuthenticator` created here is located there and includes small changes to cache the token between requests.
 
 ### Finally, use the new authenticator
 
