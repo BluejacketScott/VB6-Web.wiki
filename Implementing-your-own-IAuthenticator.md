@@ -6,34 +6,40 @@ If the built-in authenticators don't meet your needs, you can create your own. H
 2. At the top of the class, add `Implements IAuthenticator`
 3. In the scope dropdown above the code area, initially says (General), select IAuthenticator
 4. In the function dropdown next to scope, select BeforeExecute and then HttpOpen to add the implementation code to the file for both Interface methods
+5. Define a Setup function to define any necessary variables (Optional, see below)
+6. Implement HttpOpen (see below)
+7. Implement BeforeExecute (see below)
 
 At this point, code should look like this:
 ```VB
 Implements IAuthenticator
 
-Private Sub IAuthenticator_BeforeExecute(...)
+Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
+' (Used to add any required fields to the `Request` before it is executed)
 End Sub
 
-Private Sub IAuthenticator_HttpOpen(...)
-End Sub
-```
-
-`IAuthenticator_BeforeExecute(Request As RestRequest)` 
-
-Used to add any required fields to the `Request` before it is executed
-
-```VB
-IAuthenticator_HttpOpen( _
+Private Sub IAuthenticator_HttpOpen( _
     http As MSXML2.IXMLHTTPRequest, _
     Request As RestRequest, _
     BaseUrl As String, _
     Optional useAsync As Boolean = False)
+' (Used to open the given http request, making any necessary modifications)
+End Sub
 ```
-Used to open the given http request, making any necessary modifications
+
+### About This Example
+
+Twitter's Application-only authentication uses a variant of OAuth 2 Client Credentials flow where an application is granted access with a unique token that will be included with each request. The following flow is used to get a token and then authenticate requests:
+
+1. Request token: POST Consumer Key and Consumer Secret using Basic authentication and Twitter's specified request info to `https://api.twitter.com/oauth2/token` to receive token
+2.  Include the token in the header of each API request
+    Authorization: Bearer {token}
+
+[Twitter Documentation](https://dev.twitter.com/docs/auth/application-only-auth)
 
 ### Define Setup function
 
-Based on the [Twitter Documentation](https://dev.twitter.com/docs/auth/application-only-auth), the Consumer Key and Consumer Secret are needed to get a bearer token and it is customary to define this in a `Setup()` method for the class
+The `Setup` function is a convention used to define any user-specific variables needed for authentication. The Consumer Key and Consumer Secret are needed to get a bearer token so these will be passed in and stored during setup.
 
 ```VB
 Public ConsumerKey As String
@@ -47,53 +53,55 @@ End Sub
 
 ### Define HttpOpen()
 
-If any changes need to be made in how the http request is opened, they can be made here.
+If any changes need to be made in how the http request is opened, they can be made here. This Authenticator will use the standard http.Open procedure, but check out the `HttpBasicAuthenticator` class for an example of modifying this HttpOpen code.
 
-Standard open code:
 ```VB
-Private Sub IAuthenticator_HttpOpen(http As MSXML2.IXMLHTTPRequest, Request As RestRequest, BaseUrl As String, Optional useAsync As Boolean = False)
+Private Sub IAuthenticator_HttpOpen( _
+    http As MSXML2.IXMLHTTPRequest, _
+    Request As RestRequest, _
+    BaseUrl As String, _
+    Optional useAsync As Boolean = False)
+    
     ' Perform standard http open
     Call http.Open(Request.MethodName(), Request.FullUrl(BaseUrl), useAsync)
 End Sub
 ```
 
-Example of modified open code (from `HttpBasicAuthenticator` class)
-```VB
-Private Sub IAuthenticator_HttpOpen(http As MSXML2.IXMLHTTPRequest, Request As RestRequest, BaseUrl As String, Optional useAsync As Boolean = False)
-    ' Use http open with username and password values set
-    Call http.Open(Request.MethodName(), Request.FullUrl(BaseUrl), useAsync, Me.Username, Me.Password)
-End Sub
-```
-
-In this example class, the standard http open will be used
-
 ### Define BeforeExecute()
 
-The `BeforeExecute` function is used to add fields to the `Request`. `Request` is passed in `ByRef` so fields can be added directly. (Leave function empty to pass through `Request` unmodified)
+The `BeforeExecute` function is used to add fields to the `Request` before it is executed. Examples include adding parameters to the querystring, adding headers to the request, or updating the resource to point to a secure route. `Request` is passed in `ByRef` so fields can be added directly and leave the `BeforeExecute` function empty to pass through the `Request` unmodified)
 
 In this example, we are going to request a bearer token and then attach it as an Authorization header to the request.
 
+#### Define the Token Request
 ```VB
-Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
-    On Error GoTo ErrorHandling
-    
-    ' Create new client and request to retrieve bearer token
-    ' TODO: Cache bearer token between requests
-    Dim Client As New RestClient
-    Client.BaseUrl = "https://api.twitter.com/"
-    
-    Dim TokenRequest As New RestRequest
+Private Function TokenRequest() As RestRequest
+    Set TokenRequest = New RestRequest
     TokenRequest.Resource = "oauth2/token"
     TokenRequest.Method = httpPOST
     
     ' Based on documentation:
     ' 1. Pass in Base64 encoded ConsumerKey and ConsumerSecret
-    ' 2. include grant_type in body
-    ' 3. Set content-type as form-urlencoded
     TokenRequest.AddHeader "Authorization", _
         "Basic " & RestHelpers.EncodeStringToBase64(Me.ConsumerKey & ":" & Me.ConsumerSecret)
+
+    ' 2. include grant_type in body
     TokenRequest.AddBodyString "grant_type=client_credentials"
+
+    ' 3. Set content-type as form-urlencoded
     TokenRequest.ContentType = "application/x-www-form-urlencoded;charset=UTF-8"
+End Function
+```
+
+#### Request Token and Add to Header
+```VB
+Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
+    On Error GoTo CleanUp
+    
+    ' Create new client and request to retrieve bearer token
+    ' TODO: Cache bearer token between requests
+    Dim Client As New RestClient
+    Client.BaseUrl = "https://api.twitter.com/"
     
     Dim Response As RestResponse
     Set Response = Client.Execute(TokenRequest)
@@ -106,17 +114,13 @@ Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
             Description:="Failed to load Bearer Token: " & Response.StatusCode & " - " & Response.Content
     End If
     
-ErrorHandling:
-    
-    ' Clean up
+CleanUp:
+
     If Not Client Is Nothing Then Set Client = Nothing
-    If Not TokenRequest Is Nothing Then Set TokenRequest = Nothing
     If Not Response Is Nothing Then Set Response = Nothing
     
-    If Err.Number <> 0 Then
-        ' Rethrow error
-        Err.Raise Err.Number, Description:=Err.Description
-    End If
+    ' Rethrow error
+    If Err.Number <> 0 Then Err.Raise Err.Number, Description:=Err.Description
 End Sub
 ```
 
