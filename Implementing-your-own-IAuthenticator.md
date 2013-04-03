@@ -93,25 +93,24 @@ Private Function TokenRequest() As RestRequest
 End Function
 ```
 
-#### Request Token and Add to Header
-```VB
-Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
+#### Get a Token
+Public Property Get Token() As String
     On Error GoTo CleanUp
-    
-    ' Create new client and request to retrieve bearer token
-    ' TODO: Cache bearer token between requests
+
     Dim Client As New RestClient
     Client.BaseUrl = "https://api.twitter.com/"
-    
+        
     Dim Response As RestResponse
     Set Response = Client.Execute(TokenRequest)
-    
-    ' Add token as authorization header if successful, otherwise throw error
+        
+    ' Return token if successful, otherwise throw error
     If Response.StatusCode = Ok Then
-        Request.AddHeader "Authorization", "Bearer " & Response.Data("access_token")
+        ' TODO Cache token between requests
+        Token = Response.Data("access_token")
     Else
         Err.Raise vbObjectError + Response.StatusCode, _
-            Description:="Failed to load Bearer Token: " & Response.StatusCode & " - " & Response.Content
+            Description:="Failed to load Bearer Token: " & _
+                Response.StatusCode & " - " & Response.Content
     End If
     
 CleanUp:
@@ -121,12 +120,18 @@ CleanUp:
     
     ' Rethrow error
     If Err.Number <> 0 Then Err.Raise Err.Number, Description:=Err.Description
+End Property
+
+#### Add Token to Header
+```VB
+Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
+    Request.AddHeader "Authorization", "Bearer " & Me.Token
 End Sub
 ```
 
-That's it! (Yes, it is a lot, but now you can use whatever authentication scheme you please)
+That's it! Now you can use whatever authentication scheme you please, although the main ones (Basic and OAuth 1) have already been created and can be found in the authenticators/ directory. The TwitterAuthenticator created here is located there and includes small changes to cache the token between requests.
 
-### Use the new authenticator
+### Finally, use the new authenticator
 
 ```VB
 Dim Twitter As New RestClient
