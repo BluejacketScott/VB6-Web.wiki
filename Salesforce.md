@@ -1,6 +1,4 @@
-An example of using Salesforce with Excel-REST is included in the examples/ folder of this project.
-
-Details on the implementation:
+An example of using Salesforce with Excel-REST is included in the examples/ folder of this project. Some details:
 
 ## Authentication
 
@@ -21,7 +19,7 @@ Set pClient.Authenticator = Auth
 
 ## Generic Object Request
 
-Requests for objects (Accounts, Contacts, etc) pass through a general "sobject" resource and therefore a generic object request can be created.
+Requests for objects (Accounts, Contacts, etc) pass through a general "sobjects" resource and therefore a generic object request can be created.
 
 ````vb
 Public Function ObjectRequest(ObjectName As String, ObjectId As String) As RestRequest
@@ -32,6 +30,8 @@ Public Function ObjectRequest(ObjectName As String, ObjectId As String) As RestR
     Request.AddUrlSegment "ObjectId", ObjectId
     Set ObjectRequest = Request
 End Function
+
+' e.g. Client.Execute(ObjectRequest("Account", "Id...12345"))
 ````
 
 The example includes details on using async methods, updating objects, and setting up an simple implementation.
