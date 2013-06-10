@@ -1,16 +1,25 @@
 Excel-REST is set of convenience classes aimed to dramatically simplify interacting with REST Webservices from Excel. It consists of three primary parts:
 
-### [RestRequest](https://github.com/timhall/Excel-REST/wiki/RestRequest)
+### Components
+- [RestRequest](https://github.com/timhall/Excel-REST/wiki/RestRequest)
 
-Create a rich definition of the request, including Resource (URL), Method (GET, POST, etc), Format (json), Headers, Querystring, Body, and more. [Read More](https://github.com/timhall/Excel-REST/wiki/RestRequest)
+    Create a rich definition of the request, including Resource (URL), Method (GET, POST, etc), Format (json), Headers, Querystring, Body, and more. [Read More](https://github.com/timhall/Excel-REST/wiki/RestRequest)
 
-### [RestClient](https://github.com/timhall/Excel-REST/wiki/RestClient)
+- [RestClient](https://github.com/timhall/Excel-REST/wiki/RestClient)
 
-Execute RestRequests, both sync and async. [Read More](https://github.com/timhall/Excel-REST/wiki/RestClient)
+    Execute RestRequests, both sync and async. [Read More](https://github.com/timhall/Excel-REST/wiki/RestClient)
 
-### [RestResponse](https://github.com/timhall/Excel-REST/wiki/RestResponse)
+- [RestResponse](https://github.com/timhall/Excel-REST/wiki/RestResponse)
 
-Response from RestRequest, including StatusCode (Ok, Created, etc), Content, and response content parsed using the request format. [Read More](https://github.com/timhall/Excel-REST/wiki/RestResponse)
+    Response from RestRequest, including StatusCode (Ok, Created, etc), Content, and response content parsed     using the request format. [Read More](https://github.com/timhall/Excel-REST/wiki/RestResponse)
+
+### Examples:
+
+- Google Maps
+- Twitter
+- [Salesforce](https://github.com/timhall/Excel-REST/wiki/Salesforce)
+
+See the examples/ folder to see these examples in action
 
 ### Additional topics:
 
