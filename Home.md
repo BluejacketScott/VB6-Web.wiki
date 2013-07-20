@@ -18,6 +18,7 @@ Excel-REST is set of convenience classes aimed to dramatically simplify interact
 - Google Maps
 - Twitter
 - [Salesforce](https://github.com/timhall/Excel-REST/wiki/Salesforce)
+- [Google APIs](https://github.com/timhall/Excel-REST/wiki/GoogleAPIs)
 
 See the examples/ folder to see these examples in action
 
