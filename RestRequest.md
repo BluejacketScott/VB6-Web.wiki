@@ -1,21 +1,106 @@
-### Resource {String}
-All that's required to create a request is the desired resource. Everything else uses defaults (GET + json)
+### Resource
+`String` Set url of resource (appended to the BaseUrl from the client)
 
 ```VB
-Dim Request As New RestRequest
 Request.Resource = "resource/url"
 ```
 
-The Resource will be appended to the BaseUrl set in the RestClient
+### Method
+`AvailableMethods` Set method for request (GET, POST, PUT, DELETE, PATCH)
 
-Example:
 ```VB
-Dim Client As New RestClient
-Client.BaseUrl = "https://api.example.com/"
-Dim Request As New RestRequest
-Request.Resource = "resource/url"
-
-' Requested resource: https://api.example.com/resource/url
+Request.Method = httpGET
 ```
 
-More detail will be coming later, in the meantime, check out the example on the project home page.
+### Format
+`AvailableFormats` Formats request and response and sets content-type (Only JSON is supported currently)
+
+```VB
+Request.Format = json
+```
+
+### ContentType
+`String` Set content-type for request
+
+```VB
+Request.ContentType = "text/plain"
+```
+
+### RequireHTTPS
+`Boolean` Enforce https regardless of BaseUrl
+
+### AddParameter
+
+`AddParameter(Key {String}, Value {Variant})` Add parameters (Added as querystring for GET and body for other request methods)
+
+```VB
+Request.AddParameter "origin", "Richmond, VA"
+```
+
+### AddQuerystringParam
+`AddQuerystringParam(Key {String}, Value {Variant})` Add querystring parameters
+
+```VB
+Request.AddQuerystringParam "sensor", "false"
+```
+
+### AddUrlSegment
+`AddUrlSegment(Segment {String}, Value {String})` Replace `{segments}` in resource
+
+```VB
+Request.Resource = "users/{user_id}"
+Request.AddUrlSegment "user_id", 4
+' -> users/4
+```
+
+### AddHeader
+`AddHeader(Key {String}, Value {String})` Add key/value to request header
+
+```VB
+Request.AddHeader "Authorization", "Bearer (Token)"
+```
+
+### AddBody
+`AddBody(bodyVal {Object})` Add body object to be converted based on the set format and submitted with the request
+
+```VB
+Dim Record As New Dictionary
+Record.Add "name", "Bob"
+
+Request.Format = json
+Request.AddBody Record
+' -> Converted to JSON on submission: {"name":"Bob"}
+
+' Parameters for non-GET requests are added to body
+Request.Method = httpPOST
+Request.AddParameter "color", "Blue"
+
+' -> Converted to {"name":"Bob","color":"Blue"}
+```
+
+### AddBodyString
+`AddBodyString(bodyVal {String})` Add pre-converted string for request body
+
+```VB
+Request.AddBodyString "Request submission"
+```
+
+## Example
+
+```VB
+Dim Request As New RestRequest
+
+Request.Resource = "records/{record_id}"
+Request.Method = httpPOST
+Request.Format = json
+
+Request.AddUrlSegment "record_id", 4
+Request.AddParameter "last_updated", Now
+Request.AddQuerystringParam "key", "API Key"
+
+Request.AddHeader "Authorization", "Bearer (Token)"
+
+Dim Record As New Dictionary
+Record.Add "name", "Bob"
+Request.AddBody Record
+```
