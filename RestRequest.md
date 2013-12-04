@@ -1,3 +1,23 @@
+## Example
+
+```VB
+Dim Request As New RestRequest
+
+Request.Resource = "records/{record_id}"
+Request.Method = httpPOST
+Request.Format = json
+
+Request.AddUrlSegment "record_id", 4
+Request.AddParameter "last_updated", Now
+Request.AddQuerystringParam "key", "API Key"
+
+Request.AddHeader "Authorization", "Bearer (Token)"
+
+Dim Record As New Dictionary
+Record.Add "name", "Bob"
+Request.AddBody Record
+```
+
 ### Resource
 `String` Set url of resource (appended to the BaseUrl from the client)
 
@@ -83,24 +103,4 @@ Request.AddParameter "color", "Blue"
 
 ```VB
 Request.AddBodyString "Request submission"
-```
-
-## Example
-
-```VB
-Dim Request As New RestRequest
-
-Request.Resource = "records/{record_id}"
-Request.Method = httpPOST
-Request.Format = json
-
-Request.AddUrlSegment "record_id", 4
-Request.AddParameter "last_updated", Now
-Request.AddQuerystringParam "key", "API Key"
-
-Request.AddHeader "Authorization", "Bearer (Token)"
-
-Dim Record As New Dictionary
-Record.Add "name", "Bob"
-Request.AddBody Record
 ```
