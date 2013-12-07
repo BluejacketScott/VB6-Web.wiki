@@ -1,5 +1,16 @@
 ## Example
 
+```VB
+Dim Client As New RestClient
+Client.BaseUrl = "https://www.website.com/api"
+
+Dim Request As New RestRequest
+' ... setup Request
+
+Dim Response As RestResponse
+Set Response = Client.Execute(Request)
+```
+
 ### BaseUrl
 
 `String` Base url to append all request resources to
