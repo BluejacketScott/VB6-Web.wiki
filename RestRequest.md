@@ -47,7 +47,7 @@ Request.ContentType = "text/plain"
 ```
 
 ### RequireHTTPS
-`Boolean` Enforce https regardless of BaseUrl
+`Boolean` Use https if protocol (http/https) is not set on BaseUrl
 
 ### AddParameter
 
