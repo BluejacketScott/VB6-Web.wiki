@@ -47,3 +47,12 @@ Sub CallbackWithArgs(Response As RestResponse, Args As Variant)
   ' Handle response and args
 End Sub
 ```
+
+### SetProxy
+`SetProxy(ProxyServer {String}, [Username] {String}, [Password] {String}, [BypassList] {Variant}))` Set proxy and proxy credentials to be used with each request
+
+```VB
+Client.SetProxy "127.0.0.1:8888"
+' or
+Client.SetProxy "127.0.0.1:8888", "ProxyUsername", "ProxyPassword"
+```
