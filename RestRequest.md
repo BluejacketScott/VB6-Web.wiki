@@ -12,6 +12,7 @@ Request.AddParameter "last_updated", Now
 Request.AddQuerystringParam "key", "API Key"
 
 Request.AddHeader "Authorization", "Bearer (Token)"
+Request.AddCookie "Cookie", "Value"
 
 Dim Record As New Dictionary
 Record.Add "name", "Bob"
@@ -33,14 +34,15 @@ Request.Method = httpGET
 ```
 
 ### Format
-`AvailableFormats` Formats request and response and sets content-type (Only JSON is supported currently)
+`AvailableFormats` Formats request and response and sets content-type (json or url-encoded)
 
 ```VB
 Request.Format = json
+Request.Format = urlencoded
 ```
 
 ### ContentType
-`String` Set content-type for request
+`String` Set content-type for request (set automatically by format, but can be overridden here)
 
 ```VB
 Request.ContentType = "text/plain"
@@ -78,6 +80,13 @@ Request.AddUrlSegment "user_id", 4
 
 ```VB
 Request.AddHeader "Authorization", "Bearer (Token)"
+```
+
+### AddCookie
+`AddCookie(Key {String}, Value {Variant})` Add key/value to request cookies
+
+```VB
+Request.AddCookie "Cookie", "Value"
 ```
 
 ### AddBody
