@@ -11,6 +11,16 @@ Dim Response As RestResponse
 Set Response = Client.Execute(Request)
 ```
 
+```VB
+Dim Client As New RestClient
+Dim Response As RestResponse
+Set Response = Client.GetJSON("https://www.website.com/api/...")
+
+Dim Body As New Dictionary
+' ... setup Body
+Set Response = Client.PostJSON("https://www.website.com/api/...", Body)
+```
+
 ### BaseUrl
 
 `String` Base url to append all request resources to
@@ -46,6 +56,38 @@ End Sub
 Sub CallbackWithArgs(Response As RestResponse, Args As Variant)
   ' Handle response and args
 End Sub
+```
+
+### GetJSON
+`GetJSON(Url {String}, [Options] {Dictionary}) -> {RestResponse}` GET JSON from the given url with options
+
+```VB
+Dim Client As New RestClient
+Dim Response As RestResponse
+Set Response = Client.GetJSON("https://www.website.com/api/...")
+' or
+Dim Options As New Dictionary
+Options.Add "Headers", New Dictionary
+Options("Headers").Add "Key", "Value"
+' Options include Headers, Cookies, QuerystringParams, UrlSegments
+Set Response = Client.GetJSON("https://www.website.com/api/...", Options)
+```
+
+### PostJSON
+`PostJSON(Url {String}, Body {Dictionary}, [Options] {Dictionary}) -> {RestResponse}` POST JSON Body to the given url with options
+
+```VB
+Dim Client As New RestClient
+Dim Response As RestResponse
+Dim Body As New Dictionary
+' Setup Body...
+Set Response = Client.PostJSON("https://www.website.com/api/...", Body)
+' or
+Dim Options As New Dictionary
+Options.Add "Headers", New Dictionary
+Options("Headers").Add "Key", "Value"
+' Options include Headers, Cookies, QuerystringParams, UrlSegments
+Set Response = Client.GetJSON("https://www.website.com/api/...", Body, Options)
 ```
 
 ### SetProxy
