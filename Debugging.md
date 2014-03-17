@@ -4,26 +4,26 @@ Debugging Excel-REST can be difficult due to the complexity of the library, but 
 
 ### General
 
-1. Execute: `RestHelpers.ExecuteRequest:465`
-1. ExecuteAsync: `RestHelpers.ExecuteRequestAsync:497`
+1. Execute: `RestHelpers.ExecuteRequest:461`
+1. ExecuteAsync: `RestHelpers.ExecuteRequestAsync:495`
 1. Callback: `RestRequest.ReadyStateChangeHandler:370`
-1. Timeout, sync: `RestHelpers.ExecuteRequest:472`
-1. Timeout, async: `RestHelpers.TimeoutTimerExpired:657` + `RestRequest.TimedOut:408`
+1. Timeout, sync: `RestHelpers.ExecuteRequest:473`
+1. Timeout, async: `RestHelpers.TimeoutTimerExpired:689` + `RestRequest.TimedOut:408`
 
 ### Request
 
 1. Request.Url, without Authenticator: `RestClient.HttpSetup:132` + `RestRequest.FormattedResource:104`
-1. Request.Body, sync: `RestHelpers.ExecuteRequest:465` + `RestRequest.Body:141`
-1. Request.Body, async: `RestHelpers.ExecuteRequestAsync:465` + `RestRequest.Body:141`
+1. Request.Body, sync: `RestHelpers.ExecuteRequest:466` + `RestRequest.Body:141`
+1. Request.Body, async: `RestHelpers.ExecuteRequestAsync:503` + `RestRequest.Body:141`
 1. Request.Headers: `RestHelpers.SetHeaders:422`
 1. Request.Cookies: `RestHelpers.SetHeaders:427`
-1. Request.Proxy: `RestHelpers.PrepareProxyForHttpRequest:440`
+1. Request.Proxy: `RestHelpers.PrepareProxyForHttpRequest:441`
 
 ### Response
 
-1. Response.Data: `RestHelpers.CreateResponseFromHttp:530`
-1. Response.Headers: `RestHelpers.ExtractHeadersFromResponseHeaders:603`
-1. Response.Cookies: `RestHelpers.ExtractCookiesFromHeaders:570`
+1. Response.Data: `RestHelpers.CreateResponseFromHttp:531`
+1. Response.Headers: `RestHelpers.ExtractHeadersFromResponseHeaders:599`
+1. Response.Cookies: `RestHelpers.ExtractCookiesFromHeaders:564`
 
 ### Tips
 
