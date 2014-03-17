@@ -9,16 +9,15 @@ Dim Request As New RestRequest
 
 Dim Response As RestResponse
 Set Response = Client.Execute(Request)
-```
 
-```VB
-Dim Client As New RestClient
-Dim Response As RestResponse
-Set Response = Client.GetJSON("https://www.website.com/api/...")
+' Perform simple GET or POST directly with helpers
+Set Response = Client.GetJSON("route/...")
+' -> GET https://www.website.com/api/route/...
 
 Dim Body As New Dictionary
 ' ... setup Body
-Set Response = Client.PostJSON("https://www.website.com/api/...", Body)
+Set Response = Client.PostJSON("route/...", Body)
+' -> POST https://www.website.com/api/route/...
 ```
 
 ### BaseUrl
@@ -80,7 +79,7 @@ Set Response = Client.GetJSON("https://www.website.com/api/...", Options)
 Dim Client As New RestClient
 Dim Response As RestResponse
 Dim Body As New Dictionary
-' Setup Body...
+' ... setup Body
 Set Response = Client.PostJSON("https://www.website.com/api/...", Body)
 ' or
 Dim Options As New Dictionary
@@ -97,4 +96,12 @@ Set Response = Client.GetJSON("https://www.website.com/api/...", Body, Options)
 Client.SetProxy "127.0.0.1:8888"
 ' or
 Client.SetProxy "127.0.0.1:8888", "ProxyUsername", "ProxyPassword"
+```
+
+### TimeoutMS
+
+`Integer` Maximum time to wait for request to complete (5 seconds is default)
+
+```VB
+Client.TimeoutMS = 10000
 ```
