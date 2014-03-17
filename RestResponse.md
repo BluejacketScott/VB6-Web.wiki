@@ -38,3 +38,19 @@ Response.Data(1) ' = "a"
 Response.Data(2) ' = "b"
 Response.Data(3) ' = "c"
 ```
+
+### Body
+`{Variant}` Raw binary body of response
+
+### Headers
+`{Collection}` Collection of headers that were included with response (Format {key: "...", value: "..."})
+
+```VB
+Dim Header As Dictionary
+For Each Header In Response.Headers
+    Debug.Print "Key: " & Header("key") & ", Value: " & Header("value")
+Next Header
+```
+
+### Cookies
+`{Dictionary}` Cookies that were included with response
