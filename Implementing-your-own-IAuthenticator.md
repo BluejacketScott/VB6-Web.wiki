@@ -2,28 +2,40 @@ If the built-in authenticators don't meet your needs, you can create your own. H
 
 ### Create IAuthenticator Implementation
 
+1. Import the `EmptyAuthenticator` class to your project and rename it to your desired class name.
+
+If using this method does not work for you case, the following steps can be used to manually create an IAuthenticator implementation:
+
 1. Add a new class to the project and set the class name in the Properties (e.g. TwitterAuthenticator)
 2. At the top of the class, add `Implements IAuthenticator`
 3. In the scope dropdown above the code area, initially says (General), select IAuthenticator
-4. In the function dropdown next to scope, select BeforeExecute and then HttpOpen to add the implementation code to the file for both Interface methods
-5. Define a Setup function to define any necessary variables (Optional, see below)
-6. Implement HttpOpen (see below)
-7. Implement BeforeExecute (see below)
+4. In the function dropdown next to scope, select BeforeExecute, AfterExecute, and then HttpOpen to add the implementation code to the file for both Interface methods
+5. Define a `Setup` function to define any necessary variables (Optional, see below)
+6. Implement `HttpOpen` (see below)
+7. Implement `BeforeExecute` (see below)
+8. Implement `AfterExecute` (see below)
 
-Alternatively, you can import the `EmptyAuthenticator` class and rename it to your desired class name to skip these initial steps. At this point, code should look like this:
 ```VB
 Implements IAuthenticator
 
-Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
-' (Used to add any required fields to the `Request` before it is executed)
+Public Sub Setup()
+    
 End Sub
 
-Private Sub IAuthenticator_HttpOpen( _
-    http As MSXML2.IXMLHTTPRequest, _
-    Request As RestRequest, _
-    BaseUrl As String, _
-    Optional useAsync As Boolean = False)
-' (Used to open the given http request, making any necessary modifications)
+Private Sub IAuthenticator_BeforeExecute(_
+    ByVal Client As RestClient, ByRef Request As RestRequest)
+    
+End Sub
+
+Private Sub IAuthenticator_AfterExecute(_
+    ByVal Client As RestClient, ByVal Request As RestRequest, ByRef Response As RestResponse)
+
+End Sub
+
+Private Sub IAuthenticator_HttpOpen(_
+    ByRef Http As Object, ByVal Client As RestClient, ByRef Request As RestRequest, BaseUrl As String, _
+    Optional UseAsync As Boolean = False)
+    
 End Sub
 ```
 
@@ -57,13 +69,11 @@ If any changes need to be made in how the http request is opened, they can be ma
 
 ```VB
 Private Sub IAuthenticator_HttpOpen( _
-    http As MSXML2.IXMLHTTPRequest, _
-    Request As RestRequest, _
-    BaseUrl As String, _
-    Optional useAsync As Boolean = False)
+    ByRef Http As Object, ByVal Client As RestClient, ByRef Request As RestRequest, BaseUrl As String, _
+    Optional UseAsync As Boolean = False)
     
     ' Perform standard http open
-    Call http.Open(Request.MethodName(), Request.FullUrl(BaseUrl), useAsync)
+    Call http.Open(Request.MethodName(), Request.FullUrl(BaseUrl), UseAsync)
 End Sub
 ```
 
@@ -126,12 +136,27 @@ End Property
 
 #### Add Token to Header
 ```VB
-Private Sub IAuthenticator_BeforeExecute(Request As RestRequest)
+Private Sub IAuthenticator_BeforeExecute(_
+    ByVal Client As RestClient, ByRef Request As RestRequest)
+
     Request.AddHeader "Authorization", "Bearer " & Me.Token
 End Sub
 ```
 
 That's it! Now you can use whatever authentication scheme you please, although the main ones (Basic and OAuth 1) have already been created and can be found in the authenticators/ directory. The `TwitterAuthenticator` created here is located there and includes small changes to cache the token between requests.
+
+### Define AfterExecute()
+
+The `AfterExecute` function is used to handle Unauthorized or Forbidden responses and retry with added credentials or other behavior.
+
+In this example, no after execute behavior is needed and the method is left blank
+
+```VB
+Private Sub IAuthenticator_AfterExecute(_
+    ByVal Client As RestClient, ByVal Request As RestRequest, ByRef Response As RestResponse)
+
+End Sub
+```
 
 ### Finally, use the new authenticator
 
