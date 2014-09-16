@@ -1,5 +1,5 @@
 ### Getting Started
-For existing workbooks, open `install.bat` and enter the path to the workbook and the installation/upgrade is taken care of for you! (Be sure to add a reference to Microsoft Scripting Runtime: VBA Window, Tools > References > Select 'Microsoft Scripting Runtime')
+For existing workbooks, open `install.bat` and enter the path to the workbook and the installation/upgrade is taken care of for you! Be sure to add a reference to Microsoft Scripting Runtime: VBA Window, Tools > References > Select 'Microsoft Scripting Runtime'. Alternatively, you can add [VBA-Dictionary](https://github.com/timhall/VBA-Dictionary) to your workbook in place of this reference.
 
 For new workbooks, `Excel-REST - Blank.xlsm` has everything setup and ready to go.
 
