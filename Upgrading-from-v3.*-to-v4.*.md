@@ -2,11 +2,11 @@ VBA-Web v4.* includes some great new features (Mac support, general VBA compatib
 
 Here's how to transition from v3.* based project to v4.*
 
-## 1. Compile VBAProject
+### 1. Compile VBAProject
 
 In later steps, the VBAProject will be compiled in an attempt to find items that need to changed. To make it easier to isolate only issues related to upgrading, compile your project before upgrading with `Debug > Compile VBAProject`
 
-## 2. Remove Excel-REST
+### 2. Remove Excel-REST
 
 Remove `RestHelpers`, `RestClient`, `RestRequest`, `RestResponse`, and `IAuthenticator` from your project. 
 
@@ -14,7 +14,7 @@ Remove `RestHelpers`, `RestClient`, `RestRequest`, `RestResponse`, and `IAuthent
 2. Right-click each Module/Class to remove
 3. Click Remove (Filename)
 
-## 3. Install VBA-Web
+### 3. Install VBA-Web
 
 Open `VBA-Web - Installer.xlsm` to install VBA-Web automatically in your workbook.
 
@@ -27,7 +27,7 @@ Open `VBA-Web - Installer.xlsm` to install VBA-Web automatically in your workboo
 
 3. Click Install / Update
 
-## 4. Remove references to Excel-REST Modules/Classes
+### 4. Remove references to Excel-REST
 
 1. Use VBA's find-and-replace (Ctrl+h or Edit > Replace) to replace the following:
 
@@ -36,12 +36,15 @@ Open `VBA-Web - Installer.xlsm` to install VBA-Web automatically in your workboo
     - `RestRequest -> WebRequest`
     - `RestResponse -> WebResponse`
     - `IAuthenticator -> IWebAuthenticator`
+    - `StatusCodes -> WebStatusCode`
+    - `AvailableMethods -> WebMethod`
+    - `AvailableFormats -> WebFormat`
 
-## 5. Update async functionality
+### 5. Update async functionality
 
 Currently, async functionality is Windows-only and has been been moved out of the core VBA-Web source. Follow these steps to update any async code you may have:
 
-1. Add `AsyncWrapper` to your project
+1. Add `WebAsyncWrapper` to your project
 2. Add an explicit reference to WinHTTP
 
     `Tools > References` and select `Microsoft WinHTTP Services, version 5.1`
@@ -49,7 +52,61 @@ Currently, async functionality is Windows-only and has been been moved out of th
 3. Find each instance of `ExecuteAsync` in your project and replace with the following:
 
     ```VB.net
-    TODO
+    ' Before
+    Client.ExecuteAsync Request, "Callback", Array(Arg1, Arg2)
+
+    ' After
+    ' Create async wrapper that wraps Client
+    Dim Wrapper As New WebAsyncWrapper
+    Set Wrapper.Client = Client
+    
+    Wrapper.ExecuteAsync Request, "Callback", Array(Arg1, Arg2)
     ```
 
-More information coming soon.
+### 6. Replace/Remove VBA-Web Incompatibilities
+
+Some of the API for Excel-REST has changed in the transition to VBA-Web to enable Mac functionality, upgrade internals, and remove bugs. Use the following steps to identify and fix these issues:
+
+1. Compile VBAProject to identify any compilation errors (`Debug > Compile VBAProject`)
+2. Use the following mapping to resolve any issues:
+
+#### WebHelpers
+- Renamed `UrlParts > GetUrlParts` and note that the returned Dictionary has an updated schema
+- Removed `RemoveProtocol`
+- Removed `IncludesProtocol` (Use `GetUrlParts`)
+- Removed `CombineObjects`
+- Removed `FilterObject`
+- Removed `SortDictionary`
+- Removed `IsArray` (Use `VBA.IsArray`)
+- Removed `AddToDictionary`
+- Moved `PrepareHttpRequest > WebClient.PrepareHttpRequest`
+- Removed `PrepareProxyForHttpRequest`
+- Removed `SetHeaders`
+- Removed `ExecuteRequest` (Handled directly in `WebClient`)
+- Removed `ExecuteRequestAsync` (Handled directly in `WebAsyncWrapper`)
+- Removed `CreateResponse`
+- Moved `CreateResponseFromHttp > WebResponse.CreateFromHttp`
+- Moved `ExtractCookiesFromHeaders > WebResponse.ExtractCookies`
+- Moved `ExtractHeadersFromResponseHeaders > WebResponse.ExtractHeaders`
+- Moved `CreateRequestFromOptions > WebRequest.CreateFromOptions`
+- Moved `UpdateResponse > WebResponse.Update`
+- Removed `FormatToName`
+- Renamed `FormatToContentType > FormatToMediaType`
+- Removed `HMACSHA1AsBytes`
+- Removed `HMACSHA256AsBytes`
+- Removed `MD5AsBytes`
+- Renamed `StringToBytes > StringToAnsiBytes`
+- Removed `BytesToHex`
+- Removed `BytesToBase64`
+- Removed `BytesToFormat`
+- Removed `Base64_HMACSHA1`
+- Removed `EncodeBase64`
+- Removed `EncodeStringToBase64`
+
+#### WebClient
+
+
+#### WebRequest
+
+
+#### WebResponse
