@@ -76,9 +76,9 @@ Some of the API for Excel-REST has changed in the transition to VBA-Web to enabl
 - Removed `IncludesProtocol` (Use `GetUrlParts`)
 - Removed `CombineObjects`
 - Removed `FilterObject`
-- Removed `SortDictionary`
+- Removed `SortDictionary` (Never implemented)
 - Removed `IsArray` (Use `VBA.IsArray`)
-- Removed `AddToDictionary`
+- Removed `AddToDictionary` (Use `Dictionary.Add` / `Dictionary("...")` directly)
 - Moved `PrepareHttpRequest > WebClient.PrepareHttpRequest`
 - Removed `PrepareProxyForHttpRequest`
 - Removed `SetHeaders`
@@ -126,4 +126,6 @@ Some of the API for Excel-REST has changed in the transition to VBA-Web to enabl
 - Removed `AddBodyString` (use `Request.Body = "..."` instead)
 - Removed `StartTimeoutTimer`, `StopTimeoutTimer`, and `TimedOut`
 
-#### WebResponse
+#### IAuthenticator
+
+- Removed `BeforeOpen` (use `PrepareHttp` and `PrepareCurl` instead)
