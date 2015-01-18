@@ -67,8 +67,9 @@ Currently, async functionality is Windows-only and has been been moved out of th
 
 Some of the API for Excel-REST has changed in the transition to VBA-Web to enable Mac functionality, upgrade internals, and remove bugs. Use the following steps to identify and fix these issues:
 
-1. Compile VBAProject to identify any compilation errors (`Debug > Compile VBAProject`)
-2. Use the following mapping to resolve any issues:
+1. Replace any instances of using `{format}` in `Resource` with format directly or by using `AddUrlSegment`
+2. Compile VBAProject to identify any compilation errors (`Debug > Compile VBAProject`)
+3. Use the following mapping to resolve any issues:
 
 #### WebHelpers
 - Renamed `UrlParts > GetUrlParts` and note that the returned Dictionary has an updated schema
