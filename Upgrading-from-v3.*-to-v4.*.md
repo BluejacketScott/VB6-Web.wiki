@@ -72,58 +72,58 @@ Some of the API for Excel-REST has changed in the transition to VBA-Web to enabl
 3. Use the following mapping to resolve any issues:
 
 #### WebHelpers
-- Renamed `UrlParts > GetUrlParts` and note that the returned Dictionary has an updated schema
-- Removed `RemoveProtocol`
-- Removed `IncludesProtocol` (Use `GetUrlParts`)
-- Removed `CombineObjects`
-- Removed `FilterObject`
-- Removed `SortDictionary` (Never implemented)
-- Removed `IsArray` (Use `VBA.IsArray`)
 - Removed `AddToDictionary` (Use `Dictionary.Add` / `Dictionary("...")` directly)
-- Moved `PrepareHttpRequest > WebClient.PrepareHttpRequest`
-- Removed `PrepareProxyForHttpRequest`
-- Removed `SetHeaders`
-- Removed `ExecuteRequest` (Handled directly in `WebClient`)
-- Removed `ExecuteRequestAsync` (Handled directly in `WebAsyncWrapper`)
-- Removed `CreateResponse`
-- Moved `CreateResponseFromHttp > WebResponse.CreateFromHttp`
-- Moved `ExtractCookiesFromHeaders > WebResponse.ExtractCookies`
-- Moved `ExtractHeadersFromResponseHeaders > WebResponse.ExtractHeaders`
-- Moved `CreateRequestFromOptions > WebRequest.CreateFromOptions`
-- Moved `UpdateResponse > WebResponse.Update`
-- Removed `FormatToName`
-- Renamed `FormatToContentType > FormatToMediaType`
-- Removed `HMACSHA1AsBytes`
-- Removed `HMACSHA256AsBytes`
-- Removed `MD5AsBytes`
-- Renamed `StringToBytes > StringToAnsiBytes`
 - Removed `BytesToHex`
 - Removed `BytesToBase64`
 - Removed `BytesToFormat`
 - Removed `Base64_HMACSHA1`
+- Removed `CombineObjects`
+- Removed `CreateResponse`
+- Moved `CreateResponseFromHttp > WebResponse.CreateFromHttp`
+- Moved `CreateRequestFromOptions > WebRequest.CreateFromOptions`
 - Removed `EncodeBase64`
 - Removed `EncodeStringToBase64`
+- Removed `ExecuteRequest` (Handled directly in `WebClient`)
+- Removed `ExecuteRequestAsync` (Handled directly in `WebAsyncWrapper`)
+- Moved `ExtractCookiesFromHeaders > WebResponse.ExtractCookies`
+- Moved `ExtractHeadersFromResponseHeaders > WebResponse.ExtractHeaders`
+- Removed `FilterObject`
+- Renamed `FormatToContentType > FormatToMediaType`
+- Removed `FormatToName`
+- Removed `IncludesProtocol` (Use `GetUrlParts`)
+- Removed `IsArray` (Use `VBA.IsArray`)
+- Removed `HMACSHA1AsBytes`
+- Removed `HMACSHA256AsBytes`
+- Removed `MD5AsBytes`
+- Moved `PrepareHttpRequest > WebClient.PrepareHttpRequest`
+- Removed `PrepareProxyForHttpRequest`
+- Removed `RemoveProtocol`
+- Removed `SetHeaders`
+- Removed `SortDictionary` (Never implemented)
+- Renamed `StringToBytes > StringToAnsiBytes`
+- Moved `UpdateResponse > WebResponse.Update`
+- Renamed `UrlParts > GetUrlParts` and note that the returned Dictionary has an updated schema
 
 #### WebClient
 
 - Moved `ExecuteAsync > WebAsyncWrapper.ExecuteAsync` See "Update async functionality" above
-- Changed `ProxyBypassList` to `String`
+- Changed `ProxyBypassList` from `Variant` to `String`
 
 #### WebRequest
 
 - Changes `Headers`, `QuerystringParams`, and `Cookies` from `Dictionary` to `Collection`
-- Split `Parameters` into `QuerystringParams` and `Body`
-- Removed `RootElement` (No longer needed)
-- Removed `RequireHTTPS` (Explicitly use https in `BaseUrl` and/or `Resource`)
-- Removed `IncludeContentLength` Always included, but value can be changed with `ContentLength`
-- Removed `BaseUrl` (Handled exclusively in `WebClient`)
-- Removed `IncludeCacheBreaker` (No longer needed)
-- Moved `FullUrl > WebClient.GetFullUrl`
-- Removed `MethodName` (Use `WebHelpers.MethodToName`)
-- Removed `FormatName`
-- Removed `AddParameter` in favor of explicitly using `AddQuerystringParam` and `AddBodyParameter`
 - Removed `AddBody` (use `(Set) Request.Body = ...` instead)
 - Removed `AddBodyString` (use `Request.Body = "..."` instead)
+- Removed `AddParameter` in favor of explicitly using `AddQuerystringParam` and `AddBodyParameter`
+- Removed `BaseUrl` (Handled exclusively in `WebClient`)
+- Removed `FormatName`
+- Moved `FullUrl > WebClient.GetFullUrl`
+- Removed `IncludeCacheBreaker` (No longer needed)
+- Removed `IncludeContentLength` Always included, but value can be changed with `ContentLength`
+- Removed `MethodName` (Use `WebHelpers.MethodToName`)
+- Split `Parameters` into `QuerystringParams` and `Body`
+- Removed `RequireHTTPS` (Explicitly use https in `BaseUrl` and/or `Resource`)
+- Removed `RootElement` (No longer needed)
 - Removed `StartTimeoutTimer`, `StopTimeoutTimer`, and `TimedOut`
 
 #### IAuthenticator
