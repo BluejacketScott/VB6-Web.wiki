@@ -67,7 +67,7 @@ Currently, async functionality is Windows-only and has been been moved out of th
 
 Some of the API for Excel-REST has changed in the transition to VBA-Web to enable Mac functionality, upgrade internals, and remove bugs. Use the following steps to identify and fix these issues:
 
-1. Replace any instances of using `{format}` in `Resource` with format directly or by using `AddUrlSegment`
+1. `{format}` UrlSegment is no longer automatically replaced in `Resource`, set format directly in `Resource` or use `AddUrlSegment("format", "...")`
 2. Compile VBAProject to identify any compilation errors (`Debug > Compile VBAProject`)
 3. Use the following mapping to resolve any issues:
 
@@ -111,7 +111,6 @@ Some of the API for Excel-REST has changed in the transition to VBA-Web to enabl
 
 #### WebRequest
 
-- `{format}` UrlSegment is no longer automatically replaced in `Resource`, set format directly in `Resource` or use `AddUrlSegment`
 - Changes `Headers`, `QuerystringParams`, and `Cookies` from `Dictionary` to `Collection`
 - Split `Parameters` into `QuerystringParams` and `Body`
 - Removed `RootElement` (No longer needed)
