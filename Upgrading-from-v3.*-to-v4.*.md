@@ -105,8 +105,25 @@ Some of the API for Excel-REST has changed in the transition to VBA-Web to enabl
 
 #### WebClient
 
+- Moved `ExecuteAsync > WebAsyncWrapper.ExecuteAsync` See "Update async functionality" above
+- Changed `ProxyBypassList` to `String`
 
 #### WebRequest
 
+- `{format}` UrlSegment is no longer automatically replaced in `Resource`, set format directly in `Resource` or use `AddUrlSegment`
+- Changes `Headers`, `QuerystringParams`, and `Cookies` from `Dictionary` to `Collection`
+- Split `Parameters` into `QuerystringParams` and `Body`
+- Removed `RootElement` (No longer needed)
+- Removed `RequireHTTPS` (Explicitly use https in `BaseUrl` and/or `Resource`)
+- Removed `IncludeContentLength` Always included, but value can be changed with `ContentLength`
+- Removed `BaseUrl` (Handled exclusively in `WebClient`)
+- Removed `IncludeCacheBreaker` (No longer needed)
+- Moved `FullUrl > WebClient.GetFullUrl`
+- Removed `MethodName` (Use `WebHelpers.MethodToName`)
+- Removed `FormatName`
+- Removed `AddParameter` in favor of explicitly using `AddQuerystringParam` and `AddBodyParameter`
+- Removed `AddBody` (use `(Set) Request.Body = ...` instead)
+- Removed `AddBodyString` (use `Request.Body = "..."` instead)
+- Removed `StartTimeoutTimer`, `StopTimeoutTimer`, and `TimedOut`
 
 #### WebResponse
