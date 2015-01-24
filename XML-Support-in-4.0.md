@@ -9,11 +9,13 @@ In a new or existing module, add the following:
 ```VB.net
 ' ModuleName.bas
 Public Function ParseXml(Value As String) As Object
-
+    Set ParseXml = CreateObject("MSXML2.DOMDocument")
+    ParseXml.Async = False
+    ParseXml.LoadXML Value
 End Function
 
 Public Function ConvertToXml(Value As Variant) As String
-
+    ConvertToXml = Trim(Replace(Value .Xml, vbCrLf, ""))
 End Function
 ```
 
