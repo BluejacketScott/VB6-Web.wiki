@@ -15,7 +15,7 @@ Public Function ParseXml(Value As String) As Object
 End Function
 
 Public Function ConvertToXml(Value As Variant) As String
-    ConvertToXml = Trim(Replace(Value .Xml, vbCrLf, ""))
+    ConvertToXml = Trim(Replace(Value.Xml, vbCrLf, ""))
 End Function
 ```
 
