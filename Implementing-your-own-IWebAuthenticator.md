@@ -1,6 +1,6 @@
 If the built-in authenticators don't meet your needs, you can create your own. Here's an example of how I set up a new authenticator for Twitter's Application-only authentication in their new V1.1 REST API.
 
-### Create IAuthenticator Implementation
+### Create IWebAuthenticator Implementation
 
 Import the `EmptyAuthenticator` class to your project and rename it to your desired class name.
 
@@ -108,7 +108,7 @@ End Function
 
 #### Add Token to Header
 ```VB.net
-Private Sub IAuthenticator_BeforeExecute(ByVal Client As RestClient, ByRef Request As RestRequest)
+Private Sub IWebAuthenticator_BeforeExecute(ByVal Client As RestClient, ByRef Request As RestRequest)
     If Me.Token = "" Then
         Me.Token = Me.GetToken(Client)
     End If
