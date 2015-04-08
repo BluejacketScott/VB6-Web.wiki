@@ -24,7 +24,7 @@ End Function
 Register converter before it is used in `WebRequest`
 
 ```VB.net
-WebHelpers.RegisterConverter "xml", "application/xml", "ModuleName.ParseXml", "ModuleName.ConvertToXml"
+WebHelpers.RegisterConverter "xml", "application/xml", "ModuleName.ConvertToXml", "ModuleName.ParseXml"
 ```
 
 #### 3. Use XML Converter in `WebRequest`
