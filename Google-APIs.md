@@ -1,12 +1,12 @@
-An example of using Google APIs with Excel-REST is included in the `examples/` folder of the project. Some details:
+An example of using Google APIs with VBA-Web is included in the `examples/` folder of the project. Some details:
 
 ## Authentication
 
-There are many approaches to using Google's OAuth 2.0 authentication, but for use with Excel-REST, none that require a callback url could be used. That limits the authentication approach to [Installed Application / Device](https://developers.google.com/accounts/docs/OAuth2#installed).
+There are many approaches to using Google's OAuth 2.0 authentication, but for use with VBA-Web, none that require a callback url could be used. That limits the authentication approach to [Installed Application / Device](https://developers.google.com/accounts/docs/OAuth2#installed).
 
 1. Go to [Google's API Console](https://code.google.com/apis/console#access) to create a new application with Google. In the Client ID Settings section, select Installed application and Other. Store the generated Client Id and Secret.
 2. Determine the desired scope for your application. For example, in order to access Google Analytics data, this needs to be defined in the scope as `https://www.googleapis.com/auth/analytics.readonly`. In general, each scope is prefixed by `https://www.googleapis.com/auth/` with the specific scope then added. For a list of available scopes, visit the [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground/)
-3. Add the `GoogleAuthenticator` class to your Excel project and set it up as follows:
+3. Add the `GoogleAuthenticator` class to your project and set it up as follows:
 
 ````vb
 Dim Auth As New GoogleAuthenticator
@@ -31,9 +31,9 @@ With authentication setup for your client, you can use the normal request config
 ' Client.BaseUrl = "https://www.googleapis.com/analytics/v3/"
 
 Public Function AnalyticsRequest(ProfileId As String, StartDate As Date, EndDate As Date) As RestRequest
-    Set AnalyticsRequest = New RestRequest
+    Set AnalyticsRequest = New WebRequest
     AnalyticsRequest.Resource = "data/ga"
-    AnalyticsRequest.Method = httpGET
+    AnalyticsRequest.Method = WebMethod.HttpGet
 
     AnalyticsRequest.AddQuerystringParam "ids", "ga:" & ProfileId
     AnalyticsRequest.AddQuerystringParam "start-date", Format(StartDate, "yyyy-mm-dd")
