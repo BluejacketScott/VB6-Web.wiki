@@ -1,4 +1,4 @@
-[Upgrading from v3.* to v4.*](https://github.com/VBA-tools/VBA-Web/wiki/Upgrading-from-v3.*-to-v4.*)
+[Upgrading from v3 to v4](https://github.com/VBA-tools/VBA-Web/wiki/Upgrading-from-v3-to-v4)
 
 ### Examples
 - Google Maps
