@@ -5,6 +5,7 @@
 - Twitter
 - [Salesforce](https://github.com/VBA-tools/VBA-Web/wiki/Salesforce)
 - [Google APIs](https://github.com/VBA-tools/VBA-Web/wiki/Google-APIs)
+- [Todoist API](https://github.com/VBA-tools/VBA-Web/wiki/Todoist-API)
 
 See the [examples/](https://github.com/VBA-tools/VBA-Web/tree/master/examples) folder to see these examples in action
 
