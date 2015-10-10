@@ -1,74 +1,67 @@
-An example of using TODOist API with VBA-Web is included in the `examples/` folder of the project. Some details:
+An example of using Todoist API with VBA-Web is included in the `examples/todoist` folder of the project. Some details:
 
 ## Authentication
 
-TODOist API is described at [API Documentation | TODOist Developer](https://developer.todoist.com/). Specifically, the Authorization workflow is described at [Authorization OAuth](https://developer.todoist.com/#oauth).
+The Todoist [API Documentation](https://developer.todoist.com/) describes how to authenticate and make requests to the Todoist API.
+Based on the [Authorization: OAuth](https://developer.todoist.com/#oauth) section the following items are needed: Client Id, Client Secret, and Redirect Url.
+These can be found in the [Todoist App Management Console](https://developer.todoist.com/appconsole.html).
+For the redirect url, any valid url seems to work as only the querystring is used in authentication (e.g. www.example.com, www.yourcompany.com, etc.)
 
-Basically, you need to setup an application in the [Todoist App Management Console](https://developer.todoist.com/appconsole.html), where you will get a *Client ID*, *Client Secret*, and be able to add a *Redirect URL*. Since you probably don't have a redirect server available (or else you wouldn't be using VBA for Web requests...), you should use a fictitious one. You can use something like `https://com.yourappname.redirecturl`. But remember what you set here, because you will need it later.
+1. Go to https://developer.todoist.com/appconsole.html, create a new app if necessary, and note the Client Id and Client Secret
+2. Set a Redirect Url for your app (see above note)
+3. Determine the scope for your application from https://developer.todoist.com/#oauth (e.g. `data:read,task:add`)
+4. Add The `TodoistAuthenticator` to your project and set it up as follows
 
-Now, add the `TODOistAuthenticator` to your project, and set it as follows:
-
-````vb.net
-    Dim Auth As New TodoistAuthenticator
-    Auth.Setup _
-        ClientID:="ClientID", _
-        CLIENT_SECRET:="ClientSecret", _
-        REDIRECT_URL:="RedirectURL"
-    Auth.Scope = "data:read_write"
-
-    Set Client.Authenticator = Auth
-````
+```VB.net
+Dim Auth As New TodoistAuthenticator
+Auth.Setup _
+    ClientId:="Your Client Id", _
+    ClientSecret:="Your Client Secret"
+    RedirectUrl:="Your Redirect Url"
+Auth.Scope = "data:read,task:add"
+Set Client.Authenticator = Auth
+```
 
 ## Example Request
 
-With authentication setup for your client, you can use the normal request configuration. Here's an example of the desired url for retrieving the list of projects you have and how to setup the request:
+With authentication setup for your client, you can use the normal request configuration.
+Here's an example of the desired url for retrieving the list of projects you have and how to setup the request:
+(See https://developer.todoist.com/#retrieve-data)
 
-````vb.net
+```VB.net
 ' Desired request: POST https://todoist.com/API/v6/sync
-'                       ?token="YOUR_RECEIVED_TOKEN"
+'                       ?token=SET Automatically from TodoistAuthenticator
 '                       &seq_no=0
 '                       &seq_no_global=0
 '                       &resource_types=["projects"]
-' Client.BaseUrl = "https://todoist.com/API/v6"
+Public Function CountProjects() As Long
+    Dim Client As New WebClient
+    Client.BaseUrl = "https://todoist.com/API/v6"
 
-Sub login_example()
-
-    'set TRUE to enable debugging in the immediate window
-    WebHelpers.EnableLogging = True
-
-    'as explained before
     Dim Auth As New TodoistAuthenticator
     Auth.Setup _
-        ClientID:="ClientID", _
-        CLIENT_SECRET:="ClientSecret", _
-        REDIRECT_URL:="RedirectURL"
-    Auth.Scope = "data:read_write"
-
-    Dim Client As New WebClient
+        ClientId:="Your Client Id", _
+        ClientSecret:="Your Client Secret"
+        RedirectUrl:="Your Redirect Url"
+    Auth.Scope = "data:read,task:add"
     Set Client.Authenticator = Auth
-    Client.BaseUrl = "https://todoist.com/API/v6/"
 
-    'this is common to all requests to TODOist
     Dim Request As New WebRequest
-    Request.Method = WebMethod.HttpPost
-    Request.Format = WebFormat.FormUrlEncoded
     Request.Resource = "sync"
-    Request.AddQuerystringParam "seq_no", 0 'or the last one you received
-    Request.AddQuerystringParam "seq_no_global", 0 'or the last one you received
-
-    'this is the specific to the type of request you want
+    Request.AddQuerystringParam "seq_no", 0
+    Request.AddQuerystringParam "seq_no_global", 0
     Request.AddQuerystringParam "resource_types", "[""projects""]"
-
-    'execute
+    
     Dim Response As WebResponse
-    Set Response = Client.Execute(Request)
-
-    'do whatever you want with the Response
-
-End Sub
-```` 
+    Set Response = TodoistClient.Execute(Request)
+    
+    If Response.StatusCode = WebStatusCode.Ok Then
+        CountProjects = Response.Data("Projects").Count
+    End If
+End Function
+```
 
 ### Links:
-- [TODOist API Documentation](https://developer.todoist.com/)
-- [TODOist OAuth2 authentication procedures](https://developer.todoist.com/#oauth)
-- [TODOist App Management Console](https://developer.todoist.com/appconsole.html)
+- [Todoist API Documentation](https://developer.todoist.com/)
+- [Todoist OAuth](https://developer.todoist.com/#oauth)
+- [Todoist App Management Console](https://developer.todoist.com/appconsole.html)
