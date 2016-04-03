@@ -2,7 +2,7 @@
 
 ## General Case
 
-From RFC 3986 (2005, emphasis mine)
+From RFC 3986 (2005)
 
 > 2.2 Reserved Characters
 >
@@ -11,8 +11,8 @@ From RFC 3986 (2005, emphasis mine)
 > "reserved" because they may (or may not) be defined as delimiters by
 > the generic syntax, by each scheme-specific syntax, or by the
 > implementation-specific syntax of a URI's dereferencing algorithm.
-> If data for a URI component __would conflict with a reserved
-> character's purpose as a delimiter__, then the conflicting data must be
+> If data for a URI component would conflict with a reserved
+> character's purpose as a delimiter, then the conflicting data must be
 > percent-encoded before the URI is formed.
 >
 > ```
