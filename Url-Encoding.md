@@ -136,16 +136,6 @@ Current usage of `UrlEncode` in VBA-Web:
 
 ## Implementation
 
-```
-unreserved = ALPHA / DIGIT / "-" / "." / "_" / "~"
-path = unreserved / "!" / "$" / "&" / "'" / "(" / ")" / "*" / "+" / "," / ";" / "=" / ":" / "@"
-form-urlencoded = ALPHA / DIGIT / "-" / "." / "_" / "*"
-                (space) => "+"
-oauth 1.0 = ALPHA / DIGIT / "-" / "." / "_" / "~"
-          = unreserved
-cookie = unreserved / "!" / "#" / "$" / "%" / "&" / "'" / "*" / "+" / "^" / "`" / "|"
-```
-
 The updated `UrlEncode` and `UrlDecode` will have the following "modes":
 
 - `strict`: `unreserved`-only (shared with OAuth 1.0) and is the default
@@ -156,6 +146,13 @@ The updated `UrlEncode` and `UrlDecode` will have the following "modes":
 
 For query strings, `form-urlencoded` will be used for `WebFormat.UrlEncoded`, otherwise `querystring` will be used. Also, For `UrlDecode`, `querystring` converts `+` to `space` for backwards compatibility.
 
+```
+strict = ALPHA / DIGIT / "-" / "." / "_" / "~"
+formurlencoded = ALPHA / DIGIT / "-" / "." / "_" / "*", (space) => "+"
+query = ALPHA / DIGIT / "-" / "." / "_"
+cookie = strict / "!" / "#" / "$" / "%" / "&" / "'" / "*" / "+" / "^" / "`" / "|"
+path = strict / "!" / "$" / "&" / "'" / "(" / ")" / "*" / "+" / "," / ";" / "=" / ":" / "@"
+```
 ```vb
 Public Enum UrlEncodingMode
   StrictUrlEncoding
