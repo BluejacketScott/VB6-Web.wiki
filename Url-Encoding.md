@@ -158,11 +158,11 @@ For query strings, `form-urlencoded` will be used for `WebFormat.UrlEncoded`, ot
 
 ```vb
 Public Enum UrlEncodingMode
-  StrictEncoding
-  FormEncoding
-  QueryEncoding
-  CookieEncoding
-  PathEncoding
+  StrictUrlEncoding
+  FormUrlEncoding
+  QueryUrlEncoding
+  CookieUrlEncoding
+  PathUrlEncoding
 End Enum
 
 Public Function UrlEncode(Text As String, ..., Optional EncodingMode As UrlEncodingMode = StrictEncoding)
