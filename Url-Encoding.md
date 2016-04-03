@@ -55,7 +55,7 @@ query = *( pchar / "/" / "?" )
 fragment = *( pchar / "/" / "?" )
 ```
 
-## Query string
+## Query String
 
 While RFC 3986 defines what characters are permitted in a query string, data is encoded in the query string with form url-encoding. This encoding algorithm is defined by W3C `application/x-www-form-urlencoded` encoding algorithm and RFC 1738 (1994).
 
