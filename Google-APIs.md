@@ -1,4 +1,4 @@
-An example of using Google APIs with VBA-Web is included in the `examples/` folder of the project. Some details:
+An example of using Google APIs with VB6-Web is included in the `examples/` folder of the project. Some details:
 
 ## Authentication
 

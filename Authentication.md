@@ -1,4 +1,4 @@
-VBA-Web comes with a few authenticators out-of-the-box and you can [create your own](https://github.com/VBA-tools/VBA-Web/wiki/Implementing-your-own-IAuthenticator)
+VB6-Web comes with a few authenticators out-of-the-box and you can [create your own](https://github.com/BluejacketSoftware/VB6-Web/wiki/Implementing-your-own-IAuthenticator)
 
 ## Set up an existing authenticator
 (Make sure the desired authenticator class is included in the project)
@@ -39,7 +39,7 @@ Auth.Setup _
 ```
 
 ## OAuth 2.0 - Client-credentials flow
-Currently VBA-Web supports only the client-credentials flow of OAuth 2.0. 
+Currently VB6-Web supports only the client-credentials flow of OAuth 2.0. 
 
 Notes:
 - This authenticator was developed specifically for Salesforce implementation, so it may not be compatible with other APIs that implement OAuth 2.0.
@@ -54,4 +54,4 @@ Auth.Setup _
     Password:="Your password"
 ```
 
-Can't find an authenticator that meets your needs? Create your own! Check out the [Implementing your own IAuthenticator](https://github.com/VBA-tools/VBA-Web/wiki/Implementing-your-own-IAuthenticator) example for details.
+Can't find an authenticator that meets your needs? Create your own! Check out the [Implementing your own IAuthenticator](https://github.com/BluejacketSoftware/VB6-Web/wiki/Implementing-your-own-IAuthenticator) example for details.

@@ -1,4 +1,4 @@
-An example of using Todoist API with VBA-Web is included in the `examples/todoist` folder of the project. Some details:
+An example of using Todoist API with VB6-Web is included in the `examples/todoist` folder of the project. Some details:
 
 ## Authentication
 

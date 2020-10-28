@@ -1,4 +1,4 @@
-Debugging VBA-Web can be difficult due to the complexity of the library, but I have found the following tips helpful for for getting an idea of what's occurring under the surface:
+Debugging VB6-Web can be difficult due to the complexity of the library, but I have found the following tips helpful for for getting an idea of what's occurring under the surface:
 
 1.  Enable logging with `WebHelpers.EnableLogging = True`. 
     This will log the raw requests and responses to the Immediate Window (Ctrl + g)

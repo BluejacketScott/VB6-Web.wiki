@@ -1,8 +1,8 @@
-An example of using Salesforce with VBA-Web is included in the examples/ folder of this project. Some details:
+An example of using Salesforce with VB6-Web is included in the examples/ folder of this project. Some details:
 
 ## Authentication
 
-1. Use the instructions in [Setup Salesforce](https://github.com/VBA-tools/VBA-Web/blob/master/examples/salesforce/Setup%20Salesforce.md) to get a consumer key and secret
+1. Use the instructions in [Setup Salesforce](https://github.com/BluejacketSoftware/VB6-Web/blob/master/examples/salesforce/Setup%20Salesforce.md) to get a consumer key and secret
 2. Using the [Username-Password OAuth Authentication Flow](http://www.salesforce.com/us/developer/docs/api_rest/Content/intro_understanding_username_password_oauth_flow.htm), use the OAuth2Authenticator and set it up as follows:
 
 ````vb
